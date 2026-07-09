@@ -1,0 +1,40 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum EstadoPedido {
+  CREADO
+  ASIGNADO
+  EN_CAMINO
+  ENTREGADO
+  CANCELADO
+}
+
+model Pedido {
+  id               String       @id @default(uuid()) @db.Uuid
+  clienteId        String       @map("cliente_id")
+  repartidorId     String?      @map("repartidor_id")
+  estado           EstadoPedido @default(CREADO)
+  montoTotal       Decimal      @map("monto_total") @db.Decimal(10, 2)
+  direccionEntrega String       @map("direccion_entrega") @db.Text
+  latitudDestino   Float        @map("latitud_destino")
+  longitudDestino  Float        @map("longitud_destino")
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+
+  @@map("pedidos")
+}
+
+model SolicitudIdempotente {
+  claveIdempotencia String   @id @map("clave_idempotencia")
+  responseBody      Json     @map("response_body")
+  statusCode        Int      @map("status_code")
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  @@map("solicitudes_idempotentes")
+}

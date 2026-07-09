@@ -1,0 +1,32 @@
+{
+  "name": "sistema-delivery-inteligente",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "packages/api/*"
+  ],
+  "description": "Sistema de Delivery Inteligente Monorepo",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\""
+  },
+  "devDependencies": {
+    "turbo": "^1.10.15",
+    "prettier": "^3.0.3",
+    "typescript": "^5.2.2"
+  },
+  "overrides": {
+    "@sistema-delivery/expo-app": {
+      "react": "19.1.0",
+      "react-dom": "19.1.0"
+    },
+    "@swc/helpers": "0.5.15"
+  }
+}
